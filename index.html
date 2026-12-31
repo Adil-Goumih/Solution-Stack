@@ -2,766 +2,1266 @@
 <html lang="fr">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
     <meta name="theme-color" content="#0f172a">
+    <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <meta name="apple-mobile-web-app-title" content="Conteneurs">
-    <title>Calculateur de Conteneurs</title>
+    <meta name="format-detection" content="telephone=no">
+    <title>Calculateur de conteneurs</title>
 
-    <!-- Icône SVG intégrée pour écran d'accueil -->
-    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%230f172a'/%3E%3Crect x='16' y='24' width='68' height='52' rx='6' fill='none' stroke='%2338bdf8' stroke-width='6'/%3E%3Cline x1='38' y1='24' x2='38' y2='76' stroke='%2338bdf8' stroke-width='5'/%3E%3Cline x1='62' y1='24' x2='62' y2='76' stroke='%2338bdf8' stroke-width='5'/%3E%3C/svg%3E">
-    <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%230f172a'/%3E%3Crect x='16' y='24' width='68' height='52' rx='6' fill='none' stroke='%2338bdf8' stroke-width='6'/%3E%3Cline x1='38' y1='24' x2='38' y2='76' stroke='%2338bdf8' stroke-width='5'/%3E%3Cline x1='62' y1='24' x2='62' y2='76' stroke='%2338bdf8' stroke-width='5'/%3E%3C/svg%3E">
+    <!-- Icônes intégrées : SVG pour le navigateur, PNG pour l'écran d'accueil de l'iPhone -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%230f172a'/%3E%3Crect x='16' y='24' width='68' height='52' rx='6' fill='none' stroke='%2338bdf8' stroke-width='6'/%3E%3Cpath d='M38 24V76M62 24V76' stroke='%2338bdf8' stroke-width='5'/%3E%3C/svg%3E">
+    <link rel="apple-touch-icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAMAAAAKE/YAAAABUFBMVEUPFyoPGCs3ufQRHDE0rOQoeqYneqU4vfgXOFQTKD8ofak3tvAWNU8qga4zquA3uvUtkMAQHTI4vPchYYUQGS02tO0cSGclcJgPGCwQHjMSJDoQGi02uPEYO1Ypgq4tkcIoe6cZQF0QGy42ufIWNlAofagzqN4TJjweUXI2tOwzqd8TJz0jZ44pg7A0ruYmc5whY4gWMUsXN1IpfqojaI8xoNM0r+ckbpYsibg0q+EeVHUsjr8kaZAlb5cxoNQhX4MbSWgeVXYiZIoSIzklcZgpgKwkapEqhrMpf6wyodUbSmkmdZ8tkcEgX4QiZYs0rOMja5IYOVUlcZkZP1wVL0gmdqAhYIURHzQofKcTJTsYOlYeVngdT3Exo9cmcZoVMEkmd6ErhrUhYYYRIDUuksMZQV4dUHI0reUriLYmcpsmeKIXN1EhYocWMEoeUnMkbpUuEeUqAAAACXBIWXMAAAsTAAALEwEAmpwYAAACE0lEQVR42u3cyVOTMRiA8bSlpBRoy77vO4iAIpuyL8q+KouAKCAICP//DS6d5MAHk3ydZByf55y37+/Q6fSSCEFEREREREREREREREQUWHVfUcJBRX2RHIFLVpKptHRUtLdjpiQ0+XyrQjquYmk/nPn7iPTQ29kQ5Loq6al4q/W3uUl6KxOzM0f6pcca7dBvpNfmbMx/037R6SEL9Jj03E9zc4Nvsyw9Mkbf6PP1a8n48xVnjxTGX60we7Y44EAyU69v/Wr80zGuTTfPB54ryJ7Je/0z87JnCwKP1HZoa1Om/0TeacMPL5zLMVqISW1xuyG6W41+qHaJLl9Wm38bon+p0WnhEi2+qc1lhugBNbrrFt2iNp8aovPVaMItOqE254MGDRo0aNCgQYMGDRo0aNCgQYMGDRo0aNCgQYMGDRo0aNCgQYMGDRo0aNCgQYMGDRo0aNCgQYP+39F/1GiLW/Sl2rxjiL5To+tu0WX216C0C2dT5S7RdSdq87Eh+la7YTfqEr0Q4mpfJKUNv691hT5c1Nb2CtPO9IujbU1urqtetOlbV43RDaXeLwZvG6PFtW/0Z3Oz+BH1a47uWaDFhl/0oLB6wKHRp/mLsCuW8Wf+aPlUxtN16H/wUZKnJq58kDfvRahqPvW4JvcM14iwxSoPOp39+kU7mytjIjdFutw8HtUliIiIiIiIiIiIiIiIiIJ7BNzsy1dwEnwQAAAAAElFTkSuQmCC">
 
     <style>
+        /* ---------- Couleurs et bases ---------- */
         :root {
-            --bg: #f1f5f9;
+            color-scheme: light; /* le mode sombre du téléphone ne change pas les couleurs du plan */
+            --encre: #0f172a;
+            --attenue: #51607a;
+            --fond: #edf1f5;
             --surface: #ffffff;
-            --header-bg: #0f172a;
-            --header-text: #ffffff;
-            --text: #0f172a;
-            --text-muted: #64748b;
-            --border: #cbd5e1;
-            --primary: #2563eb;
-            --primary-dark: #1d4ed8;
-            --danger: #ef4444;
-            --danger-bg: #fee2e2;
-            --radius: 12px;
-            --shadow: 0 2px 6px rgba(15, 23, 42, 0.08);
+            --filet: #d3dbe5;
+            --trait: #8b98ab;
+            --acier: #1f3a5a;
+            --acier-clair: #3b5c82;
+            --action: #0b4fb3;
+            --action-fond: #e8f0fc;
+            --alerte: #b3261e;
+            --alerte-fond: #fdeceb;
+            --entete: calc(56px + env(safe-area-inset-top));
+            --barre: calc(79px + env(safe-area-inset-bottom));
+            --bord: max(14px, env(safe-area-inset-left), env(safe-area-inset-right));
         }
 
-        * {
-            box-sizing: border-box;
-            -webkit-tap-highlight-color: transparent;
-        }
+        * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 
-        html, body {
+        [hidden] { display: none !important; }
+
+        html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+
+        body {
             margin: 0;
-            padding: 0;
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-            background-color: var(--bg);
-            color: var(--text);
-            overflow-x: hidden;
-            min-height: 100vh;
+            background: var(--fond);
+            color: var(--encre);
+            font: 1rem/1.4 system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            font-variant-numeric: tabular-nums;
         }
 
-        /* Barre supérieure fixe */
-        .app-header {
+        h1, h2, h3, p, ul, dl, dd, fieldset { margin: 0; padding: 0; }
+        ul { list-style: none; }
+        fieldset { border: 0; min-width: 0; }
+
+        :focus-visible { outline: 3px solid var(--action); outline-offset: 2px; }
+        h1:focus { outline: none; } /* reçoit le focus au changement de page, pour les lecteurs d'écran */
+
+        /* ---------- Structure des pages ---------- */
+        .entete {
             position: sticky;
             top: 0;
-            z-index: 20;
-            background-color: var(--header-bg);
-            color: var(--header-text);
-            padding: 14px 16px;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+            z-index: 10;
+            height: var(--entete);
+            padding: env(safe-area-inset-top) var(--bord) 0;
+            background: var(--encre);
+            color: #ffffff;
         }
 
-        .app-header h1 {
-            margin: 0;
-            font-size: 1.1rem;
-            font-weight: 700;
-            letter-spacing: -0.01em;
-        }
-
-        .header-badge {
-            background: rgba(56, 189, 248, 0.2);
-            color: #7dd3fc;
-            font-size: 0.75rem;
-            font-weight: 600;
-            padding: 4px 10px;
-            border-radius: 999px;
-        }
-
-        /* Gestion des 2 vues */
-        .page {
-            display: none;
-            padding: 16px;
-            padding-bottom: 100px; /* Espace pour la barre d'actions fixe */
-            max-width: 600px;
+        .entete-interieur {
+            max-width: 640px;
+            height: 100%;
             margin: 0 auto;
-        }
-
-        .page.active {
-            display: block;
-            animation: fadeIn 0.2s ease-out;
-        }
-
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(6px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-
-        /* Formulaire Page 1 */
-        .form-card {
-            background: var(--surface);
-            border-radius: var(--radius);
-            padding: 16px;
-            box-shadow: var(--shadow);
-            display: flex;
-            flex-direction: column;
-            gap: 14px;
-        }
-
-        .field-group {
-            display: flex;
-            flex-direction: column;
-            gap: 6px;
-        }
-
-        .field-group label {
-            font-size: 0.9rem;
-            font-weight: 600;
-            color: var(--text);
             display: flex;
             justify-content: space-between;
             align-items: center;
+            gap: 12px;
         }
 
-        .field-hint {
-            font-size: 0.75rem;
-            font-weight: 500;
-            color: var(--text-muted);
+        .entete h1 { font-size: 1.1875rem; line-height: 1.2; letter-spacing: -0.01em; }
+        .entete p { font-size: 0.875rem; color: #cbd5e1; white-space: nowrap; }
+
+        .page {
+            max-width: 668px;
+            margin: 0 auto;
+            padding: 14px var(--bord) calc(var(--barre) + 20px);
         }
 
-        .input-wrapper {
-            display: flex;
-            align-items: center;
-            border: 2px solid var(--border);
-            border-radius: 10px;
-            background: #f8fafc;
-            overflow: hidden;
-            transition: border-color 0.15s;
-        }
-
-        .input-wrapper:focus-within {
-            border-color: var(--primary);
-            background: #ffffff;
-        }
-
-        .input-wrapper input {
-            width: 100%;
-            border: none;
-            background: transparent;
-            padding: 14px 16px;
-            font-size: 1.25rem;
-            font-weight: 700;
-            color: var(--text);
-            outline: none;
-            -moz-appearance: textfield;
-        }
-
-        .input-wrapper input::-webkit-outer-spin-button,
-        .input-wrapper input::-webkit-inner-spin-button {
-            -webkit-appearance: none;
-            margin: 0;
-        }
-
-        /* Barre d'actions fixe en bas */
-        .bottom-bar {
+        .barre {
             position: fixed;
-            bottom: 0;
-            left: 0;
-            right: 0;
-            z-index: 20;
+            inset: auto 0 0 0;
+            z-index: 10;
+            height: var(--barre);
+            padding: 11px var(--bord) 0;
             background: var(--surface);
-            border-top: 1px solid var(--border);
-            padding: 12px 16px calc(12px + env(safe-area-inset-bottom));
-            display: flex;
-            gap: 10px;
-            justify-content: center;
-            box-shadow: 0 -2px 10px rgba(15, 23, 42, 0.08);
+            border-top: 1px solid var(--filet);
+            box-shadow: 0 -4px 16px rgba(15, 23, 42, 0.07);
         }
 
-        .bottom-bar-inner {
-            display: flex;
-            gap: 10px;
-            width: 100%;
-            max-width: 600px;
-        }
+        .barre-interieur { max-width: 640px; margin: 0 auto; display: flex; gap: 10px; }
 
         button {
-            font-family: inherit;
-            font-size: 1rem;
-            font-weight: 700;
-            border: none;
+            min-height: 56px;
+            padding: 8px 16px;
+            border: 1px solid transparent;
             border-radius: 10px;
-            padding: 14px 18px;
+            font: inherit;
+            font-size: 1.0625rem;
+            font-weight: 700;
             cursor: pointer;
-            transition: transform 0.1s, background-color 0.15s;
-            display: inline-flex;
+            touch-action: manipulation;
+        }
+
+        .barre button { padding-inline: 8px; white-space: nowrap; }
+
+        button:active { filter: brightness(0.9); }
+
+        .btn-principal { flex: 2; background: var(--action); color: #ffffff; }
+        .btn-secondaire { flex: 1; background: var(--surface); color: var(--encre); border-color: var(--trait); }
+        .btn-danger { flex: 1; background: var(--alerte); color: #ffffff; }
+
+        /* ---------- Page 1 : saisie ---------- */
+        .bloc { background: var(--surface); border: 1px solid var(--filet); border-radius: 10px; padding: 14px; margin-bottom: 12px; }
+        .bloc-titre { float: left; width: 100%; margin-bottom: 10px; padding: 0; font-size: 1.0625rem; font-weight: 700; } /* float : garde le titre dans le bloc */
+        .bloc-titre + * { clear: both; }
+
+        /* Trois conteneurs dessinés à la même échelle */
+        .types { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+        .type { position: relative; }
+        .type input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+
+        .type-carte {
+            display: block;
+            padding: 12px 10px 10px;
+            border: 1px solid var(--trait);
+            border-radius: 8px;
+            font-size: 1.0625rem;
+            font-weight: 700;
+            line-height: 1.2;
+        }
+
+        .type-dessin {
+            display: block;
+            height: 22px;
+            margin-bottom: 9px;
+            border: 2px solid var(--trait);
+            background: repeating-linear-gradient(to right, transparent 0 5px, var(--filet) 5px 7px);
+        }
+
+        .type input:checked + .type-carte { border-color: var(--action); box-shadow: inset 0 0 0 1px var(--action); background: var(--action-fond); color: #093f90; }
+        .type input:checked + .type-carte .type-dessin { border-color: var(--action); background: repeating-linear-gradient(to right, var(--action) 0 5px, #4c86d8 5px 7px); }
+        .type input:focus-visible + .type-carte { outline: 3px solid var(--action); outline-offset: 2px; }
+
+        .type-detail { margin-top: 10px; font-size: 0.9375rem; color: var(--attenue); }
+
+        /* Choix des articles, replié pour garder la page courte */
+        .articles { padding: 0; }
+
+        .articles summary {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            min-height: 54px;
+            padding: 0 14px;
+            border-radius: 10px;
+            font-size: 1.0625rem;
+            font-weight: 700;
+            cursor: pointer;
+            list-style: none;
+        }
+
+        .articles summary::-webkit-details-marker { display: none; }
+        .articles summary span { margin-left: auto; font-size: 0.9375rem; font-weight: 400; color: var(--attenue); }
+
+        .articles summary::after {
+            content: "";
+            width: 9px;
+            height: 9px;
+            margin: -5px 3px 0 0;
+            border: solid var(--attenue);
+            border-width: 0 2px 2px 0;
+            transform: rotate(45deg);
+        }
+
+        .articles[open] summary::after { margin-top: 5px; transform: rotate(225deg); }
+
+        .choix { display: grid; grid-template-columns: 1fr 1fr; column-gap: 12px; padding: 0 14px 10px; }
+        .choix label { display: flex; align-items: center; gap: 10px; min-height: 50px; border-top: 1px solid var(--filet); font-size: 0.9375rem; line-height: 1.2; cursor: pointer; }
+        .choix input { flex: none; width: 24px; height: 24px; margin: 0; accent-color: var(--action); }
+
+        #blocQuantites { padding-bottom: 4px; }
+
+        .champ { padding: 9px 0; border-top: 1px solid var(--filet); }
+        .champ-ligne { display: flex; align-items: center; gap: 11px; }
+
+        /* Même couleur que l'article sur le plan */
+        .champ-couleur { flex: none; align-self: stretch; width: 8px; border: 1px solid; border-radius: 3px; }
+
+        .champ label { flex: 1; min-width: 0; font-weight: 700; line-height: 1.25; text-wrap: balance; }
+        .champ .aide { display: block; margin-top: 2px; font-size: 0.875rem; font-weight: 400; color: var(--attenue); }
+
+        .champ input {
+            flex: none;
+            width: 6.75rem;
+            min-height: 52px;
+            padding: 4px 12px;
+            border: 1px solid var(--trait);
+            border-radius: 8px;
+            background: var(--surface);
+            color: var(--encre);
+            font: inherit;
+            font-size: 1.375rem;
+            font-weight: 700;
+            text-align: right;
+        }
+
+        .champ input::placeholder { color: var(--trait); font-weight: 400; }
+        .champ input:placeholder-shown { background: #f6f8fa; }
+        .champ input:focus { outline: none; border-color: var(--action); box-shadow: inset 0 0 0 1px var(--action), 0 0 0 3px #bcd3f5; background: var(--surface); }
+        .champ input[aria-invalid="true"] { border-color: var(--alerte); box-shadow: inset 0 0 0 1px var(--alerte); background: var(--alerte-fond); }
+        .champ .erreur { margin-top: 6px; color: var(--alerte); font-size: 0.9375rem; font-weight: 700; }
+
+        .message {
+            margin-bottom: 12px;
+            padding: 13px 14px;
+            border: 1px solid var(--alerte);
+            border-left-width: 6px;
+            border-radius: 8px;
+            background: var(--alerte-fond);
+            color: #7f1d16;
+            font-weight: 700;
+        }
+
+        /* ---------- Page 2 : résumé et légende ---------- */
+        .resume { background: var(--surface); border: 1px solid var(--filet); border-radius: 10px; padding: 16px 14px; margin-bottom: 14px; }
+        .resume h2 { font-size: 1.625rem; line-height: 1.15; letter-spacing: -0.015em; }
+
+        .jauge { height: 12px; margin-top: 14px; border: 1px solid var(--trait); border-radius: 3px; overflow: hidden; background: var(--surface); }
+        .jauge span { display: block; height: 100%; background: var(--action); }
+
+        .resume-chiffres { display: flex; flex-direction: column; gap: 5px; margin-top: 11px; font-size: 1rem; color: var(--attenue); }
+        .resume-chiffres strong { color: var(--encre); }
+
+        /* Repères de la barre : plein = utilisé, vide = libre */
+        .resume-chiffres span::before { content: ""; display: inline-block; width: 13px; height: 13px; margin-right: 9px; vertical-align: -1px; border: 1px solid var(--trait); border-radius: 3px; background: var(--action); }
+        .resume-chiffres span:last-child::before { background: var(--surface); }
+
+        .legende { margin-top: 10px; padding: 12px 14px 4px; background: var(--surface); border: 1px solid var(--filet); border-radius: 10px; }
+        .legende h3 { font-size: 0.9375rem; margin-bottom: 6px; }
+        .legende li { display: flex; align-items: center; gap: 10px; min-height: 38px; border-top: 1px solid var(--filet); }
+        .legende .nom { flex: 1; }
+        .legende .total { font-size: 1.0625rem; font-weight: 700; }
+        .pastille { flex: none; width: 28px; height: 20px; border: 1px solid; border-left-width: 6px; border-radius: 3px; }
+
+        .date-impression { display: none; }
+
+        /* ---------- Page 2 : le conteneur vu de dessus ---------- */
+        .conteneur { margin-bottom: 26px; }
+
+        /* Reste visible pendant le défilement : on sait toujours quel conteneur on lit */
+        .conteneur-titre {
+            position: sticky;
+            top: var(--entete);
+            z-index: 5;
+            margin: 0 calc(var(--bord) * -1);
+            padding: 9px var(--bord);
+            background: var(--fond);
+        }
+
+        .conteneur-titre h2 { font-size: 1.1875rem; line-height: 1.2; letter-spacing: -0.01em; }
+        .conteneur-titre p { margin-top: 2px; font-size: 0.875rem; color: var(--attenue); }
+
+        /* Parois latérales en tôle ondulée */
+        .coque {
+            padding: 0 9px;
+            background:
+                linear-gradient(var(--surface), var(--surface)) center / calc(100% - 18px) 100% no-repeat,
+                repeating-linear-gradient(to bottom, var(--acier) 0 9px, var(--acier-clair) 9px 13px);
+        }
+
+        .paroi-fond, .paroi-portes {
+            margin: 0 -9px;
+            padding: 9px;
+            background: var(--acier);
+            color: #ffffff;
+            font-size: 0.9375rem;
+            font-weight: 700;
+            text-align: center;
+        }
+
+        .paroi-fond { border-radius: 6px 6px 0 0; }
+
+        /* Deux battants avec leurs barres de verrouillage */
+        .paroi-portes {
+            padding: 13px 9px;
+            border-radius: 0 0 6px 6px;
+            background:
+                linear-gradient(#c3d0df, #c3d0df) 7% 0 / 3px 100% no-repeat,
+                linear-gradient(#c3d0df, #c3d0df) 14% 0 / 3px 100% no-repeat,
+                linear-gradient(#c3d0df, #c3d0df) 86% 0 / 3px 100% no-repeat,
+                linear-gradient(#c3d0df, #c3d0df) 93% 0 / 3px 100% no-repeat,
+                var(--acier);
+        }
+
+        .plan { display: grid; grid-template-columns: 1fr 1fr; }
+
+        .cote { padding: 5px 7px; font-size: 0.875rem; color: var(--attenue); text-align: center; }
+        .cote:nth-child(even), .emplacement:nth-child(even) { border-left: 1px solid var(--trait); }
+
+        .emplacement { display: flex; flex-direction: column; min-width: 0; padding: 5px 6px 8px; border-top: 1px solid var(--trait); }
+        .emplacement h3 { margin-bottom: 4px; font-size: 0.8125rem; font-weight: 600; line-height: 1.3; color: var(--attenue); }
+
+        /* Deux palettes superposées : séparées par un espace */
+        .superposees { flex: 1; display: flex; flex-direction: column; gap: 5px; }
+
+        /* Deux demi-palettes : collées, pour former une palette complète.
+           Au sol elles sont côte à côte ; seul le dessin les montre l'une sur l'autre. */
+        .demi { flex: 1; display: flex; flex-direction: column; }
+        .demi .palette:first-child { border-bottom: 0; border-radius: 5px 5px 0 0; }
+        .demi .palette:last-child { min-height: 51px; border-top: 2px dashed var(--attenue); border-radius: 0 0 5px 5px; }
+        @media screen { .demi .c-kiosk:last-child { border-top-color: #cbd5e1; } } /* trait visible sur fond foncé */
+
+        /* Lu par les lecteurs d'écran, jamais affiché */
+        .lecture { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; -webkit-user-select: none; user-select: none; }
+
+        .palette {
+            flex: 1 0 auto;
+            min-width: 0;
+            min-height: 46px;
+            display: flex;
             align-items: center;
             justify-content: center;
-            gap: 6px;
-        }
-
-        button:active {
-            transform: scale(0.98);
-        }
-
-        .btn-primary {
-            background-color: var(--primary);
-            color: #ffffff;
-            flex: 2;
-        }
-
-        .btn-primary:hover {
-            background-color: var(--primary-dark);
-        }
-
-        .btn-secondary {
-            background-color: var(--danger-bg);
-            color: var(--danger);
-            flex: 1;
-        }
-
-        .btn-back {
-            background-color: var(--header-bg);
-            color: #ffffff;
-            width: 100%;
-        }
-
-        /* Résultats Page 2 */
-        .summary-banner {
-            background: var(--surface);
-            border-radius: var(--radius);
-            padding: 12px 16px;
-            margin-bottom: 14px;
-            box-shadow: var(--shadow);
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            border-left: 5px solid var(--primary);
-        }
-
-        .summary-banner strong {
-            font-size: 1rem;
-        }
-
-        .summary-banner span {
-            font-size: 0.85rem;
-            color: var(--text-muted);
-            font-weight: 600;
-        }
-
-        .conteneurs-wrapper {
-            display: flex;
-            flex-direction: column;
-            gap: 18px;
-        }
-
-        .conteneur {
-            background: var(--surface);
-            border-radius: var(--radius);
-            overflow: hidden;
-            box-shadow: var(--shadow);
-            border: 1px solid var(--border);
-        }
-
-        .conteneur-header {
-            background: #e2e8f0;
-            padding: 10px 14px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-
-        .conteneur-header h3 {
-            margin: 0;
-            font-size: 1rem;
-            font-weight: 800;
-            color: var(--header-bg);
-        }
-
-        .conteneur-header span {
-            font-size: 0.8rem;
-            font-weight: 600;
-            color: #334155;
-        }
-
-        /* Grille 9 lignes x 2 colonnes (paires empilées) */
-        .conteneur-table {
-            width: 100%;
-            border-collapse: collapse;
-            table-layout: fixed;
-        }
-
-        .conteneur-table td {
-            border: 1px solid #cbd5e1;
-            padding: 4px;
-            vertical-align: top;
-            width: 50%;
-            background: #f8fafc;
-        }
-
-        .stacked-elements {
-            display: flex;
-            flex-direction: column;
-            gap: 4px;
-        }
-
-        .slot {
-            min-height: 28px;
-            padding: 4px 6px;
-            border-radius: 6px;
-            font-size: 0.78rem;
-            font-weight: 600;
-            line-height: 1.2;
-            display: flex;
-            align-items: center;
-            word-break: break-word;
-            background: #ffffff;
-            border: 1px solid #e2e8f0;
-        }
-
-        .slot.empty {
-            background: transparent;
-            border: 1px dashed #e2e8f0;
-            color: transparent;
-        }
-
-        /* Codes couleur discrets pour lecture rapide en entrepôt */
-        .slot.type-porte { background: #eff6ff; border-color: #93c5fd; color: #1e3a8a; }
-        .slot.type-bollard { background: #fef3c7; border-color: #fcd34d; color: #78350f; }
-        .slot.type-cassette { background: #ecfdf5; border-color: #6ee7b7; color: #064e3b; }
-        .slot.type-cassette-ebs { background: #f3e8ff; border-color: #d8b4fe; color: #581c87; }
-        .slot.type-accessoire { background: #f1f5f9; border-color: #94a3b8; color: #1e293b; }
-
-        /* Bloc totaux par conteneur */
-        .conteneur-totaux {
-            padding: 12px 14px;
-            background: #f8fafc;
-            border-top: 2px solid var(--border);
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 8px;
-        }
-
-        .total-item {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            font-size: 0.85rem;
-            background: #ffffff;
-            padding: 6px 10px;
-            border-radius: 8px;
-            border: 1px solid #e2e8f0;
-        }
-
-        .total-item .label {
-            color: var(--text-muted);
-            font-weight: 500;
-        }
-
-        .total-item .value {
-            font-weight: 800;
-            color: var(--text);
-        }
-
-        /* État vide */
-        .empty-state {
-            background: var(--surface);
-            border-radius: var(--radius);
-            padding: 32px 20px;
             text-align: center;
-            box-shadow: var(--shadow);
-            color: var(--text-muted);
+            padding: 4px 6px 4px 4px;
+            border: 1px solid;
+            border-left-width: 6px;
+            border-radius: 5px;
+            font-weight: 700;
+            line-height: 1.2;
         }
 
-        .empty-state p {
-            margin: 8px 0 0;
-            font-size: 0.95rem;
+        .palette.vide { border: 1px dashed var(--trait); color: var(--attenue); font-weight: 400; background: var(--surface); }
+
+        /* Palette seule : occupe tout l'emplacement (hauteur de deux palettes et leur espace) */
+        .palette.pleine { min-height: 97px; }
+        .palette.libre { min-height: 46px; }
+
+        .poids { margin-top: 10px; }
+        .surcharge { color: var(--alerte); font-weight: 700; }
+
+        @media (max-width: 419px) {
+            .palette { font-size: 0.9375rem; }
+        }
+
+        /* Petits téléphones */
+        @media (max-width: 359px) {
+            .entete h1 { font-size: 1.0625rem; }
+            .barre button { padding-inline: 8px; font-size: 0.9375rem; }
+            .type-carte { padding-inline: 7px; font-size: 0.9375rem; }
+            .champ input { width: 5.75rem; }
+            .palette { font-size: 0.8125rem; }
+        }
+
+        /* Téléphone couché : garder de la hauteur pour le plan */
+        @media (max-height: 480px) {
+            .conteneur-titre { position: static; }
+        }
+
+        /* Couleurs des articles (classe donnée par CONFIG.articles) */
+        .c-portes     { background: #dbeafe; border-color: #1d4ed8; }
+        .c-bollards   { background: #fef0b8; border-color: #b45309; }
+        .c-cassettes  { background: #d1fae5; border-color: #047857; }
+        .c-accessoire { background: #fce7f3; border-color: #db2777; }
+        .c-kiosk      { background: #334155; border-color: #0f172a; color: #ffffff; }
+        .c-obelisk    { background: #cffafe; border-color: #0e7490; }
+        .champ-couleur.c-portes { background: #1d4ed8; }
+        .champ-couleur.c-bollards { background: #e0a100; border-color: #b45309; }
+        .champ-couleur.c-cassettes { background: #047857; }
+        .champ-couleur.c-accessoire { background: #db2777; }
+        .champ-couleur.c-kiosk { background: #334155; }
+        .champ-couleur.c-obelisk { background: #22b8cf; }
+
+        /* ---------- Fenêtre de confirmation, près du pouce ---------- */
+        dialog {
+            width: min(420px, calc(100% - 28px));
+            margin-bottom: calc(14px + env(safe-area-inset-bottom));
+            padding: 20px 18px 18px;
+            border: 0;
+            border-radius: 12px;
+            color: var(--encre);
+        }
+
+        dialog::backdrop { background: rgba(15, 23, 42, 0.6); }
+        dialog h2 { font-size: 1.25rem; margin-bottom: 8px; }
+        dialog .barre-interieur { margin-top: 18px; }
+
+        @media (min-width: 640px) { dialog { margin-bottom: auto; } }
+
+        /* ---------- Fiche : conteneurs et transport ---------- */
+        .btn-fiche { width: 100%; min-height: 50px; margin-top: 12px; font-size: 1rem; color: var(--action); }
+
+        .fiche { width: min(560px, calc(100% - 20px)); max-height: calc(100% - 28px - env(safe-area-inset-top) - env(safe-area-inset-bottom)); padding: 0; overflow: hidden; }
+        .fiche[open] { display: flex; flex-direction: column; }
+        .fiche-contenu { overflow-y: auto; overscroll-behavior: contain; padding: 18px 14px 6px; }
+        .fiche h2:focus { outline: none; }
+        .fiche h3 { margin: 18px 0 6px; font-size: 1.0625rem; }
+        .fiche-pied { flex: none; display: flex; padding: 10px 14px 14px; border-top: 1px solid var(--filet); }
+
+        .fiche table { width: 100%; border-collapse: collapse; table-layout: fixed; font-size: 0.9375rem; }
+        .fiche th, .fiche td { padding: 9px 4px; border-top: 1px solid var(--filet); line-height: 1.25; text-align: center; }
+        .fiche thead td { width: 31%; }
+        .fiche th:first-child { padding-left: 0; text-align: left; font-weight: 400; color: var(--attenue); }
+        .fiche thead th, .fiche thead td { border-top: 0; vertical-align: bottom; }
+        .fiche thead small { display: block; font-size: 0.8125rem; font-weight: 400; color: var(--attenue); }
+        .fiche td { font-weight: 700; }
+        .fiche .choisi { background: var(--action-fond); color: #093f90; }
+        .fiche thead .choisi { border-radius: 6px 6px 0 0; box-shadow: inset 0 3px 0 var(--action); }
+        @media (max-width: 359px) {
+            .fiche h2 { font-size: 1.125rem; }
+            .fiche table { font-size: 0.8125rem; }
+            .fiche th, .fiche td { padding-inline: 0; }
+            .fiche thead td { width: 26%; }
+            .fiche thead th { letter-spacing: -0.02em; }
+            .fiche thead small { font-size: 0.75rem; }
+        }
+
+        .fiche-note { margin-top: 6px; font-size: 0.875rem; color: var(--attenue); }
+        .fiche dl { margin: 8px 0 12px; }
+        .fiche dt { margin-top: 8px; font-size: 0.9375rem; font-weight: 700; }
+        .fiche dd { font-size: 0.9375rem; color: var(--attenue); }
+
+        /* ---------- Impression : un conteneur par feuille ---------- */
+        @page { margin: 8mm; }
+
+        @media print {
+            * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+            body { background: #ffffff; font-size: 10pt; line-height: 1.25; }
+            .entete, .barre, .jauge, dialog { display: none !important; }
+            .page { max-width: none; padding: 0; }
+
+            .resume { padding: 0; margin-bottom: 2.5mm; border: 0; }
+            .resume h2 { font-size: 15pt; }
+            .resume-chiffres span::before { display: none; }
+            .resume-chiffres { flex-direction: row; gap: 6mm; font-size: 10pt; margin-top: 1mm; }
+            .legende { margin: 2mm 0 0; padding: 0; border: 0; }
+            .legende h3 { font-size: 10pt; margin-bottom: 1mm; }
+            .legende ul { display: grid; grid-template-columns: repeat(3, auto); justify-content: space-between; gap: 1mm 3mm; font-size: 9pt; }
+            .legende li { min-height: 0; border: 0; gap: 1.5mm; }
+            .legende .nom { flex: none; }
+            .legende .total { font-size: 9pt; }
+            .pastille { width: 7mm; height: 4mm; }
+            .date-impression { display: block; margin-top: 1mm; }
+
+            .conteneur { margin: 0; break-inside: avoid; }
+            .conteneur + .conteneur { break-before: page; }
+            .conteneur-titre { position: static; margin: 0 0 1.5mm; padding: 0; background: none; }
+            .conteneur-titre h2 { font-size: 13pt; }
+            .conteneur-titre p { font-size: 10pt; }
+            .paroi-fond, .paroi-portes { padding: 1mm; font-size: 10pt; }
+            .cote { padding: 0.5mm 2mm; font-size: 9pt; }
+            .emplacement { display: grid; grid-template-columns: 29mm 1fr; align-content: center; padding: 0.5mm 1.5mm; border-top-color: #000000; break-inside: avoid; }
+            .emplacement h3 { grid-row: 1 / span 2; align-self: center; margin: 0; font-size: 9pt; color: #000000; white-space: nowrap; }
+            .emplacement > :not(h3) { grid-column: 2; }
+            .superposees { gap: 0.7mm; }
+            .palette, .demi .palette:last-child { min-height: 4.6mm; }
+            .palette { line-height: 1.1; padding: 0.2mm 1.5mm; font-size: 9.5pt; }
+            .palette.pleine { grid-row: 1 / span 2; min-height: 9.7mm; }
+            .poids { margin-top: 2mm; }
+
+            /* Lisible même si l'imprimante ignore les fonds colorés */
+            .c-kiosk { background: #ffffff; color: #000000; border-width: 2px; border-left-width: 7px; }
         }
     </style>
 </head>
 <body>
-
-    <header class="app-header">
-        <h1 id="headerTitle">Saisie des quantités</h1>
-        <span class="header-badge" id="headerBadge">Page 1 / 2</span>
+    <header class="entete">
+        <div class="entete-interieur">
+            <h1 id="titrePage" tabindex="-1">Quantités à charger</h1>
+            <p id="etape">Étape 1 sur 2</p>
+        </div>
     </header>
 
-    <!-- PAGE 1 : SAISIE DES DONNÉES -->
-    <main id="page1" class="page active">
-        <form id="calcForm" class="form-card" onsubmit="event.preventDefault(); calculer();">
-            <div class="field-group">
-                <label for="bollards">
-                    Bollards disponibles
-                    <span class="field-hint">Par paquets de 12</span>
-                </label>
-                <div class="input-wrapper">
-                    <input type="number" id="bollards" inputmode="numeric" min="0" placeholder="0">
-                </div>
-            </div>
+    <!-- PAGE 1 : SAISIE -->
+    <main id="pageSaisie" class="page">
+        <noscript><p class="message">Activez JavaScript dans le navigateur pour utiliser le calculateur.</p></noscript>
+        <p id="messageSaisie" class="message" role="alert" hidden></p>
 
-            <div class="field-group">
-                <label for="portesDroites">
-                    Portes Droites (PD)
-                    <span class="field-hint">Max 144 / bloc</span>
-                </label>
-                <div class="input-wrapper">
-                    <input type="number" id="portesDroites" inputmode="numeric" min="0" placeholder="0">
-                </div>
-            </div>
+        <form id="formulaire" novalidate>
+            <fieldset class="bloc">
+                <legend class="bloc-titre">Type de conteneur</legend>
+                <div id="listeTypes" class="types"></div>
+                <p id="detailType" class="type-detail" aria-live="polite"></p>
+                <button type="button" id="btnFiche" class="btn-secondaire btn-fiche">Dimensions et limites de transport</button>
+            </fieldset>
 
-            <div class="field-group">
-                <label for="portesGauches">
-                    Portes Gauches (PG)
-                    <span class="field-hint">Max 144 / bloc</span>
-                </label>
-                <div class="input-wrapper">
-                    <input type="number" id="portesGauches" inputmode="numeric" min="0" placeholder="0">
-                </div>
-            </div>
+            <details class="bloc articles" id="blocArticles">
+                <summary>Articles à calculer <span id="compteArticles"></span></summary>
+                <div id="listeArticles" class="choix"></div>
+            </details>
 
-            <div class="field-group">
-                <label for="cassettes">
-                    Cassettes
-                    <span class="field-hint">Max 150 / bloc</span>
-                </label>
-                <div class="input-wrapper">
-                    <input type="number" id="cassettes" inputmode="numeric" min="0" placeholder="0">
-                </div>
-            </div>
-
-            <div class="field-group">
-                <label for="cassettesEBS">
-                    Cassettes EBS
-                    <span class="field-hint">Max 150 / bloc</span>
-                </label>
-                <div class="input-wrapper">
-                    <input type="number" id="cassettesEBS" inputmode="numeric" min="0" placeholder="0">
-                </div>
-            </div>
-
-            <div class="field-group">
-                <label for="accessoires">
-                    Accessoires
-                    <span class="field-hint">Max 1 / bloc</span>
-                </label>
-                <div class="input-wrapper">
-                    <input type="number" id="accessoires" inputmode="numeric" min="0" placeholder="0">
-                </div>
-            </div>
+            <fieldset class="bloc" id="blocQuantites">
+                <legend class="bloc-titre">Quantités</legend>
+                <div id="listeChamps"></div>
+            </fieldset>
         </form>
 
-        <div class="bottom-bar">
-            <div class="bottom-bar-inner">
-                <button type="button" class="btn-secondary" onclick="viderChamps()">Vider</button>
-                <button type="button" class="btn-primary" onclick="calculer()">Calculer</button>
+        <div class="barre">
+            <div class="barre-interieur">
+                <button type="button" id="btnVider" class="btn-secondaire">Vider</button>
+                <button type="submit" form="formulaire" class="btn-principal">Calculer</button>
             </div>
         </div>
     </main>
 
-    <!-- PAGE 2 : AFFICHAGE DES RÉSULTATS -->
-    <main id="page2" class="page">
+    <!-- PAGE 2 : PLAN DE CHARGEMENT -->
+    <main id="pagePlan" class="page" hidden>
         <div id="resultat"></div>
 
-        <div class="bottom-bar">
-            <div class="bottom-bar-inner">
-                <button type="button" class="btn-back" onclick="afficherPage(1)">← Modifier les données</button>
+        <div class="barre">
+            <div class="barre-interieur">
+                <button type="button" id="btnImprimer" class="btn-secondaire">Imprimer</button>
+                <button type="button" id="btnModifier" class="btn-principal">Modifier les quantités</button>
             </div>
         </div>
     </main>
 
-    <script>
-        const CHAMPS_IDS = ['bollards', 'portesDroites', 'portesGauches', 'cassettes', 'cassettesEBS', 'accessoires'];
-        const STORAGE_KEY = 'calculateur_conteneurs_v1';
+    <dialog id="fiche" class="fiche" aria-labelledby="ficheTitre">
+        <div class="fiche-contenu">
+            <h2 id="ficheTitre" tabindex="-1">Dimensions et limites de transport</h2>
+            <div id="ficheTableaux"></div>
+        </div>
+        <div class="fiche-pied"><button type="button" id="btnFermerFiche" class="btn-principal">Fermer</button></div>
+    </dialog>
 
-        // Injection d'un manifeste PWA minimal via Blob pour compatibilité installation Android
-        (function initManifest() {
-            const manifest = {
-                name: "Calculateur de Conteneurs",
-                short_name: "Conteneurs",
-                start_url: ".",
-                display: "standalone",
-                background_color: "#f1f5f9",
-                theme_color: "#0f172a"
-            };
-            const blob = new Blob([JSON.stringify(manifest)], { type: 'application/json' });
-            const link = document.createElement('link');
-            link.rel = 'manifest';
-            link.href = URL.createObjectURL(blob);
-            document.head.appendChild(link);
-        })();
+    <dialog id="confirmation" aria-labelledby="confirmationTitre">
+        <h2 id="confirmationTitre">Vider les quantités ?</h2>
+        <p>Toutes les quantités saisies seront effacées. Le type de conteneur et les articles cochés sont conservés.</p>
+        <div class="barre-interieur">
+            <button type="button" id="btnAnnulerVider" class="btn-secondaire">Annuler</button>
+            <button type="button" id="btnConfirmerVider" class="btn-danger">Vider</button>
+        </div>
+    </dialog>
 
-        // Restauration des dernières valeurs saisies au chargement
-        window.addEventListener('DOMContentLoaded', () => {
-            try {
-                const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
-                if (saved) {
-                    CHAMPS_IDS.forEach(id => {
-                        if (saved[id] !== undefined && saved[id] !== '') {
-                            document.getElementById(id).value = saved[id];
-                        }
+    <!-- ================================================================
+         1. CONFIGURATION : le seul endroit à modifier pour changer une
+            dimension, un maximum, une capacité ou un poids.
+            « null » veut dire « à compléter » : rien n'est affiché.
+         ================================================================ -->
+    <script id="configuration">
+        const CONFIG = {
+            // « code » est la valeur déjà enregistrée sur les téléphones : ne pas la modifier.
+            conteneurs: [
+                {
+                    code: '16', nom: '20 pieds', modele: 'High Cube', emplacements: 8,
+                    longueurCm: 601, largeurCm: 234, hauteurInterieureCm: 269, largeurPorteCm: 228, hauteurPorteCm: 258,
+                    chargeMaxKg: null // [à compléter]
+                },
+                {
+                    code: '36', nom: '40 pieds', modele: 'High Cube', emplacements: 18,
+                    longueurCm: 1211, largeurCm: 234, hauteurInterieureCm: 269, largeurPorteCm: 228, hauteurPorteCm: 258,
+                    chargeMaxKg: null // [à compléter]
+                },
+                {
+                    code: '52', nom: '53 pieds', modele: 'Dry Box', emplacements: 26,
+                    longueurCm: 1615, largeurCm: 234, hauteurInterieureCm: 274, largeurPorteCm: null, hauteurPorteCm: null, // portes : [à compléter]
+                    chargeMaxKg: null // [à compléter]
+                }
+            ],
+            conteneurParDefaut: '52',
+
+            // Exigences par type de transport : affichées dans la fiche, sans effet sur le calcul.
+            transports: [
+                { nom: 'Aérien',    hauteurMaxCm: 158, poidsMaxKg: 2500,  remarque: "Soute avion cargo standard ; jusqu'à 300 cm sur pont principal d'avion cargo dédié." },
+                { nom: 'Maritime',  hauteurMaxCm: 259, poidsMaxKg: 28000, remarque: "Conteneur standard 40 pieds (High Cube : jusqu'à 289 cm de hauteur)." },
+                { nom: 'Terrestre', hauteurMaxCm: 270, poidsMaxKg: 24000, remarque: 'Transport routier. Semi-remorque standard ; poids selon PTAC.' }
+            ],
+
+            // Un emplacement au sol = une palette standard (122 x 102 cm) = 2 demi-palettes (61 x 102 cm).
+            // Les demi-palettes restent au plancher, sans rien au-dessus : un Kiosk ou un Obelisk mesure 210 cm de haut.
+            // parEmplacement : nombre de palettes dans un emplacement.
+            palettes: {
+                standard: { dimensionsCm: [122, 102], parEmplacement: 2, disposition: 'superposees', poidsVideKg: null }, // [à compléter]
+                nonEmpilable: { dimensionsCm: [122, 102], parEmplacement: 1, disposition: 'seule', poidsVideKg: null }, // [à compléter]
+                demi:     { dimensionsCm: [61, 102],  parEmplacement: 2, disposition: 'coteACote',   poidsVideKg: null }  // [à compléter]
+            },
+
+            // Ordre d'affichage du formulaire. « id » sert aussi à la sauvegarde : ne pas le modifier.
+            // poidsPalettePleineKg : poids d'une palette complète, bois compris.
+            // libellePlan (facultatif) : texte court dans la case du plan.
+            // aide (facultatif) : texte sous le nom dans le formulaire, sinon les maximums.
+            articles: [
+                { id: 'bollards',      nom: 'Bollards',             singulier: 'bollard',      pluriel: 'bollards',      palette: 'standard', maxParPalette: 12,  poidsPalettePleineKg: null, couleur: 'c-bollards' },
+                { id: 'portesDroites', nom: 'Portes droites (PD)',  singulier: 'PD',           pluriel: 'PD',            palette: 'standard', maxParPalette: 144, poidsPalettePleineKg: null, couleur: 'c-portes' },
+                { id: 'portesGauches', nom: 'Portes gauches (PG)',  singulier: 'PG',           pluriel: 'PG',            palette: 'standard', maxParPalette: 144, poidsPalettePleineKg: null, couleur: 'c-portes' },
+                { id: 'cassettes',     nom: 'Cassettes',            singulier: 'cassette',     pluriel: 'cassettes',     palette: 'standard', maxParPalette: 150, poidsPalettePleineKg: null, couleur: 'c-cassettes' },
+                { id: 'accessoires',   nom: 'Accessoires à superposer', singulier: 'accessoire à superposer', pluriel: 'accessoires à superposer', libellePlan: 'Acces\u00adsoires à superposer', aide: 'Nombre de palettes, 2 par emplacement', palette: 'standard', maxParPalette: 1,   poidsPalettePleineKg: null, couleur: 'c-accessoire' },
+                { id: 'accessoiresNonEmpilables', nom: 'Accessoires à placer seuls', singulier: 'accessoire à placer seul', pluriel: 'accessoires à placer seuls', libellePlan: 'Acces\u00adsoires à placer seuls', aide: 'Nombre de palettes, 1 par emplacement', palette: 'nonEmpilable', maxParPalette: 1, poidsPalettePleineKg: null, couleur: 'c-accessoire' },
+                { id: 'accessoiresDemi', nom: 'Accessoires en demi-palette', singulier: 'demi-palette d\'accessoires', pluriel: 'demi-palettes d\'accessoires', libellePlan: 'Accessoires en demi-palette', aide: 'Nombre de demi-palettes, 2 par emplacement', palette: 'demi', maxParPalette: 1, poidsPalettePleineKg: null, couleur: 'c-accessoire' },
+                { id: 'kiosks',        nom: 'Kiosks',               singulier: 'Kiosk',        pluriel: 'Kiosks',        palette: 'demi'    , maxParPalette: 2,   poidsPalettePleineKg: null, couleur: 'c-kiosk' },
+                { id: 'obelisks',      nom: 'Obelisks',             singulier: 'Obelisk',      pluriel: 'Obelisks',      palette: 'demi'    , maxParPalette: 2,   poidsPalettePleineKg: null, couleur: 'c-obelisk' }
+            ],
+
+            // Bollards ajoutés sur une palette de portes incomplète, seulement si les portes
+            // peuvent prendre tous les bollards qui restent :
+            // « moins de X portes » donne « Y bollards au maximum ».
+            bollardsParPortes: [
+                { moinsDe: 12,  bollards: 11 }, { moinsDe: 24,  bollards: 10 }, { moinsDe: 36,  bollards: 9 },
+                { moinsDe: 48,  bollards: 8 },  { moinsDe: 60,  bollards: 7 },  { moinsDe: 72,  bollards: 6 },
+                { moinsDe: 84,  bollards: 5 },  { moinsDe: 96,  bollards: 4 },  { moinsDe: 108, bollards: 3 },
+                { moinsDe: 120, bollards: 2 },  { moinsDe: 132, bollards: 1 }
+            ],
+
+            // Protection contre une faute de frappe qui bloquerait le téléphone.
+            limites: { quantiteMax: 999999, conteneursMax: 200 }
+        };
+    </script>
+
+    <!-- ================================================================
+         2. CALCUL : aucune lecture de l'écran, aucune sauvegarde.
+            Des quantités entrent, un plan sort. Testable seul.
+
+            Palette     : { format, contenu: [{ article, quantite }] }
+            Emplacement : { disposition: 'superposees', haut, bas }
+                       ou { disposition: 'coteACote', palettes: [...] }
+                       ou { disposition: 'seule', palettes: [une seule] }
+         ================================================================ -->
+    <script id="calcul">
+        const Calcul = (() => {
+            const trouverArticle = (id, config = CONFIG) => config.articles.find(a => a.id === id);
+
+            // Transforme le texte saisi en nombre. Un champ vide vaut 0.
+            function lireQuantite(texte, config = CONFIG) {
+                const propre = String(texte ?? '').replace(/\s/g, '');
+                if (propre === '') return { valeur: 0, erreur: null };
+                if (/^[-−]\d/.test(propre)) return { valeur: 0, erreur: 'La quantité ne peut pas être négative.' };
+                if (!/^\d+$/.test(propre)) return { valeur: 0, erreur: 'Entrez un nombre entier, sans point ni virgule.' };
+                const valeur = Number(propre);
+                if (valeur > config.limites.quantiteMax) {
+                    return { valeur: 0, erreur: `Quantité trop grande : maximum ${config.limites.quantiteMax}.` };
+                }
+                return { valeur, erreur: null };
+            }
+
+            // Une palette ne garde jamais de ligne à zéro.
+            const creerPalette = (format, contenu) => ({ format, contenu: contenu.filter(l => l.quantite > 0) });
+
+            // Découpe une quantité en palettes : complètes, puis le reste.
+            function decouper(id, quantite, config) {
+                const article = trouverArticle(id, config);
+                const palettes = [];
+                for (let reste = quantite; reste > 0; reste -= article.maxParPalette) {
+                    palettes.push(creerPalette(article.palette, [{ article: id, quantite: Math.min(reste, article.maxParPalette) }]));
+                }
+                return palettes;
+            }
+
+            // Demi-palettes (Kiosks, Obelisks, accessoires) : 2 côte à côte par emplacement, rien au-dessus.
+            // Chaque article est groupé avec lui-même. S'il reste une demi-palette seule, elle partage
+            // son emplacement avec la demi-palette seule d'un autre article.
+            function emplacementsDemiPalettes(quantites, config) {
+                const files = ['kiosks', 'obelisks', 'accessoiresDemi'].map(id => decouper(id, quantites[id], config));
+                const estImpaire = file => file.length % 2 === 1;
+
+                files.forEach((file, i) => {
+                    if (!estImpaire(file)) return;
+                    const partenaire = files.slice(i + 1).find(estImpaire);
+                    if (partenaire) file.push(partenaire.shift());
+                });
+
+                const emplacements = [];
+                for (const file of files) {
+                    for (let i = 0; i < file.length; i += 2) {
+                        emplacements.push({ disposition: 'coteACote', palettes: file.slice(i, i + 2) });
+                    }
+                }
+                return emplacements;
+            }
+
+            // Accessoires non empilables : une palette seule au plancher, le haut reste vide.
+            const emplacementsNonEmpilables = (quantites, config) =>
+                decouper('accessoiresNonEmpilables', quantites.accessoiresNonEmpilables, config)
+                    .map(palette => ({ disposition: 'seule', palettes: [palette] }));
+
+            // Palettes standard, dans l'ordre de chargement :
+            // portes, accessoires, cassettes, puis bollards restants.
+            function preparerPalettesStandard(quantites, config) {
+                const palettes = [];
+                const maxBollards = trouverArticle('bollards', config).maxParPalette;
+                const maxPortes = trouverArticle('portesDroites', config).maxParPalette;
+
+                let resteBollards = quantites.bollards % maxBollards;       // moins d'une palette
+                let bollardsEnPalettes = quantites.bollards - resteBollards; // palettes complètes
+
+                const ajouterBollards = quantite =>
+                    palettes.push(creerPalette('standard', [{ article: 'bollards', quantite }]));
+
+                // Une palette complète de bollards suit chaque palette, tant qu'il en reste.
+                function ajouter(contenu) {
+                    palettes.push(creerPalette('standard', contenu));
+                    if (bollardsEnPalettes > 0) {
+                        ajouterBollards(maxBollards);
+                        bollardsEnPalettes -= maxBollards;
+                    }
+                }
+
+                // Répartition des portes : palettes complètes PD, puis PG, puis le reste.
+                const palettesPortes = [];
+                let droites = quantites.portesDroites;
+                let gauches = quantites.portesGauches;
+                for (; droites >= maxPortes; droites -= maxPortes) palettesPortes.push([maxPortes, 0]);
+                for (; gauches >= maxPortes; gauches -= maxPortes) palettesPortes.push([0, maxPortes]);
+                if (droites + gauches > maxPortes) palettesPortes.push([droites, 0], [0, gauches]);
+                else if (droites + gauches > 0) palettesPortes.push([droites, gauches]);
+
+                // Le reste de bollards va avec les portes seulement si elles peuvent TOUT prendre.
+                // Sinon il reste entier sur sa propre palette, à la fin.
+                const placesBollards = ([d, g]) => config.bollardsParPortes.find(r => d + g < r.moinsDe)?.bollards ?? 0;
+                const placesTotales = palettesPortes.reduce((somme, p) => somme + placesBollards(p), 0);
+                let bollardsAvecPortes = resteBollards <= placesTotales ? resteBollards : 0;
+                resteBollards -= bollardsAvecPortes;
+
+                for (const portes of palettesPortes) {
+                    const bollards = Math.min(placesBollards(portes), bollardsAvecPortes);
+                    bollardsAvecPortes -= bollards;
+                    ajouter([
+                        { article: 'portesDroites', quantite: portes[0] },
+                        { article: 'portesGauches', quantite: portes[1] },
+                        { article: 'bollards', quantite: bollards }
+                    ]);
+                }
+
+                for (const id of ['accessoires', 'cassettes']) {
+                    const { maxParPalette } = trouverArticle(id, config);
+                    for (let reste = quantites[id]; reste > 0; reste -= maxParPalette) {
+                        ajouter([{ article: id, quantite: Math.min(reste, maxParPalette) }]);
+                    }
+                }
+
+                for (let reste = bollardsEnPalettes + resteBollards; reste > 0; reste -= maxBollards) {
+                    ajouterBollards(Math.min(reste, maxBollards));
+                }
+                return palettes;
+            }
+
+            // Remplissage d'une palette : 10 cassettes sur 150 = 0,07 ; palette complète = 1.
+            const remplissage = (palette, config) => palette.contenu.reduce(
+                (somme, { article, quantite }) => somme + quantite / trouverArticle(article, config).maxParPalette, 0);
+
+            // Deux palettes par emplacement, la moins remplie toujours sur la plus remplie.
+            // À remplissage égal, la première chargée va en haut. Une palette seule va au plancher.
+            function superposer(palettes, config) {
+                const emplacements = [];
+                for (let i = 0; i < palettes.length; i += 2) {
+                    let [haut, bas] = [palettes[i], palettes[i + 1]];
+                    if (!bas) [haut, bas] = [null, haut];
+                    else if (remplissage(haut, config) > remplissage(bas, config)) [haut, bas] = [bas, haut];
+                    emplacements.push({ disposition: 'superposees', haut, bas });
+                }
+                return emplacements;
+            }
+
+            const palettesDe = emplacement =>
+                (emplacement.palettes || [emplacement.haut, emplacement.bas]).filter(Boolean);
+
+            // Surface occupée au plancher : une demi-palette seule compte pour un demi-emplacement.
+            const surfaceUtilisee = emplacements => emplacements.reduce((somme, e) =>
+                somme + (e.disposition === 'coteACote' ? e.palettes.length / 2 : 1), 0);
+
+            // Totaux par article, comptés à partir des données des palettes.
+            function totaliser(emplacements) {
+                const totaux = {};
+                for (const palette of emplacements.flatMap(palettesDe)) {
+                    for (const { article, quantite } of palette.contenu) {
+                        totaux[article] = (totaux[article] || 0) + quantite;
+                    }
+                }
+                return totaux;
+            }
+
+            // Poids d'une palette, ou null s'il manque une donnée (jamais de poids partiel).
+            function peserPalette(palette, config = CONFIG) {
+                const vide = config.palettes[palette.format].poidsVideKg;
+                if (vide === null) return null;
+                let poids = vide;
+                for (const { article: id, quantite } of palette.contenu) {
+                    const article = trouverArticle(id, config);
+                    if (article.poidsPalettePleineKg === null) return null;
+                    poids += quantite * (article.poidsPalettePleineKg - vide) / article.maxParPalette;
+                }
+                return poids;
+            }
+
+            function peser(emplacements, config = CONFIG) {
+                const poids = emplacements.flatMap(palettesDe).map(p => peserPalette(p, config));
+                return poids.includes(null) ? null : poids.reduce((somme, p) => somme + p, 0);
+            }
+
+            function calculerPlan(quantitesSaisies, codeConteneur, config = CONFIG) {
+                const quantites = {};
+                for (const { id } of config.articles) quantites[id] = quantitesSaisies[id] || 0;
+
+                const type = config.conteneurs.find(c => c.code === codeConteneur);
+                const emplacements = [
+                    ...emplacementsDemiPalettes(quantites, config),
+                    ...emplacementsNonEmpilables(quantites, config),
+                    ...superposer(preparerPalettesStandard(quantites, config), config)
+                ];
+
+                const conteneurs = [];
+                for (let i = 0; i < emplacements.length; i += type.emplacements) {
+                    const contenu = emplacements.slice(i, i + type.emplacements);
+                    const palettes = contenu.flatMap(palettesDe);
+                    conteneurs.push({
+                        emplacements: contenu,
+                        utilises: surfaceUtilisee(contenu),
+                        libres: type.emplacements - surfaceUtilisee(contenu),
+                        palettesCompletes: palettes.filter(p => p.format !== 'demi').length,
+                        demiPalettes: palettes.filter(p => p.format === 'demi').length,
+                        totaux: totaliser(contenu),
+                        poidsKg: peser(contenu, config)
                     });
                 }
-            } catch (e) {
-                // Ignore si localStorage est indisponible
+
+                return {
+                    type,
+                    conteneurs,
+                    utilises: surfaceUtilisee(emplacements),
+                    libres: conteneurs.length * type.emplacements - surfaceUtilisee(emplacements),
+                    totaux: totaliser(emplacements)
+                };
             }
-        });
 
-        // Sauvegarde automatique dans localStorage
-        function sauvegarderChamps() {
-            const data = {};
-            CHAMPS_IDS.forEach(id => {
-                data[id] = document.getElementById(id).value;
-            });
-            try {
-                localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
-            } catch (e) {}
-        }
+            return { calculerPlan, lireQuantite, trouverArticle, palettesDe };
+        })();
+    </script>
 
-        // Bascule entre la Page 1 et la Page 2
-        function afficherPage(numero) {
-            const p1 = document.getElementById('page1');
-            const p2 = document.getElementById('page2');
-            const title = document.getElementById('headerTitle');
-            const badge = document.getElementById('headerBadge');
+    <!-- ================================================================
+         3. SAUVEGARDE : mêmes clés et même format que l'ancienne version,
+            pour garder les données déjà présentes sur les téléphones.
+         ================================================================ -->
+    <script id="sauvegarde">
+        const Sauvegarde = (() => {
+            const CLE_QUANTITES = 'calculateur_conteneurs_v1';
+            const CLE_CONTENEUR = 'calculateur_conteneurs_capacite';
+            const CLE_ARTICLES = 'calculateur_conteneurs_choix';
+            const CLE_ARTICLES_CONNUS = 'calculateur_conteneurs_articles_connus';
 
-            if (numero === 1) {
-                p2.classList.remove('active');
-                p1.classList.add('active');
-                title.textContent = 'Saisie des quantités';
-                badge.textContent = 'Page 1 / 2';
-            } else {
-                p1.classList.remove('active');
-                p2.classList.add('active');
-                title.textContent = 'Plan des conteneurs';
-                badge.textContent = 'Page 2 / 2';
+            // Articles de la première version : un article ajouté depuis apparaît coché,
+            // même si un ancien choix est enregistré sur le téléphone.
+            const ARTICLES_ORIGINE = ['bollards', 'portesDroites', 'portesGauches', 'cassettes', 'accessoires', 'kiosks', 'obelisks'];
+
+            // Le stockage peut être bloqué (navigation privée) : l'application continue sans lui.
+            function lire(cle) {
+                try { return localStorage.getItem(cle); } catch (e) { return null; }
             }
-            window.scrollTo({ top: 0, behavior: 'instant' });
-        }
+            function ecrire(cle, valeur) {
+                try { localStorage.setItem(cle, valeur); } catch (e) { /* sans sauvegarde */ }
+            }
+            function lireJSON(cle) {
+                try { return JSON.parse(lire(cle)); } catch (e) { return null; }
+            }
 
-        // Lecture sécurisée (empêche les valeurs négatives ou NaN)
-        function lireEntierPositif(id) {
-            const val = parseInt(document.getElementById(id).value, 10);
-            return isNaN(val) || val < 0 ? 0 : val;
-        }
-
-        function calculer() {
-            sauvegarderChamps();
-
-            const bollardsDisponibles = lireEntierPositif('bollards');
-            const portesDroites = lireEntierPositif('portesDroites');
-            const portesGauches = lireEntierPositif('portesGauches');
-            const cassettes = lireEntierPositif('cassettes');
-            const cassettesEBS = lireEntierPositif('cassettesEBS');
-            const accessoires = lireEntierPositif('accessoires');
-
-            const conteneurs = remplirConteneurs(
-                bollardsDisponibles,
-                accessoires,
-                portesDroites,
-                portesGauches,
-                cassettes,
-                cassettesEBS
-            );
-
-            document.getElementById('resultat').innerHTML = genererAffichageConteneurs(conteneurs);
-            afficherPage(2);
-        }
-
-        function remplirConteneurs(bollardsDisponibles, accessoires, portesDroites, portesGauches, cassettes, cassettesEBS) {
-            let conteneurs = [];
-            let conteneurActuel = [];
-
-            function ajouterElement(element, quantite) {
-                conteneurActuel.push({ type: element, quantite: quantite });
-                if (conteneurActuel.length === 36) {
-                    conteneurs.push(conteneurActuel);
-                    conteneurActuel = [];
+            return {
+                lireQuantites: () => {
+                    const donnees = lireJSON(CLE_QUANTITES);
+                    return donnees && typeof donnees === 'object' ? donnees : {};
+                },
+                ecrireQuantites: textes => ecrire(CLE_QUANTITES, JSON.stringify(textes)),
+                effacerQuantites: () => {
+                    try { localStorage.removeItem(CLE_QUANTITES); } catch (e) { /* sans sauvegarde */ }
+                },
+                lireConteneur: () => {
+                    const code = lire(CLE_CONTENEUR);
+                    return CONFIG.conteneurs.some(c => c.code === code) ? code : CONFIG.conteneurParDefaut;
+                },
+                ecrireConteneur: code => ecrire(CLE_CONTENEUR, code),
+                // null = aucun choix enregistré : tous les articles sont cochés.
+                lireArticles: () => {
+                    const ids = lireJSON(CLE_ARTICLES);
+                    if (!Array.isArray(ids)) return null;
+                    const connus = lireJSON(CLE_ARTICLES_CONNUS) || ARTICLES_ORIGINE;
+                    return [...ids, ...CONFIG.articles.map(a => a.id).filter(id => !connus.includes(id))];
+                },
+                ecrireArticles: ids => {
+                    ecrire(CLE_ARTICLES, JSON.stringify(ids));
+                    ecrire(CLE_ARTICLES_CONNUS, JSON.stringify(CONFIG.articles.map(a => a.id)));
                 }
-            }
+            };
+        })();
+    </script>
 
-            function ajouterPortesEtBollards(type, quantite) {
-                ajouterElement(`${quantite} ${type}`, quantite);
-                if (bollardsDisponibles >= 12) {
-                    ajouterElement("12 Bollards", 12);
-                    bollardsDisponibles -= 12;
-                }
-            }
+    <!-- ================================================================
+         4. AFFICHAGE : transforme les données en HTML. Aucun calcul de
+            chargement ici.
+         ================================================================ -->
+    <script id="affichage">
+        const Affichage = (() => {
+            const nombre = n => n.toLocaleString('fr-CA');
+            const accorder = (n, singulier, pluriel) => `${nombre(n)} ${n >= 2 ? pluriel : singulier}`; // 1,5 reste au singulier
 
-            // 1. Traiter d'abord toutes les portes
-            while (portesDroites > 0 || portesGauches > 0) {
-                if (portesDroites >= 144) {
-                    ajouterPortesEtBollards("Right D", 144);
-                    portesDroites -= 144;
-                } else if (portesGauches >= 144) {
-                    ajouterPortesEtBollards("Left D", 144);
-                    portesGauches -= 144;
-                } else {
-                    let portesRestantes = portesDroites + portesGauches;
-                    if (portesRestantes <= 144) {
-                        ajouterElement(`${portesDroites} Right D + ${portesGauches} Left D`, portesRestantes);
-                        if (bollardsDisponibles >= 12) {
-                            ajouterElement("12 Bollards", 12);
-                            bollardsDisponibles -= 12;
-                        }
-                        portesDroites = 0;
-                        portesGauches = 0;
-                    } else {
-                        if (portesDroites > 0) {
-                            ajouterPortesEtBollards("Right D", portesDroites);
-                            portesDroites = 0;
-                        }
-                        if (portesGauches > 0) {
-                            ajouterPortesEtBollards("Left D", portesGauches);
-                            portesGauches = 0;
-                        }
-                    }
-                }
-            }
-
-            // 2. Traiter les autres éléments
-            let elements = [
-                { nom: "Accessoire", quantite: accessoires, max: 1 },
-                { nom: "Cassette", quantite: cassettes, max: 150 },
-                { nom: "Cassette EBS", quantite: cassettesEBS, max: 150 }
-            ];
-
-            for (let element of elements) {
-                while (element.quantite > 0) {
-                    let quantiteAjoutee = Math.min(element.quantite, element.max);
-                    ajouterElement(`${quantiteAjoutee} ${element.nom}`, quantiteAjoutee);
-                    element.quantite -= quantiteAjoutee;
-
-                    if (bollardsDisponibles >= 12) {
-                        ajouterElement("12 Bollards", 12);
-                        bollardsDisponibles -= 12;
-                    }
-                }
-            }
-
-            // 3. Ajouter les bollards restants (bug corrigé : boucle décommentée)
-            while (bollardsDisponibles > 0) {
-                let quantiteAjoutee = Math.min(bollardsDisponibles, 12);
-                ajouterElement(`${quantiteAjoutee} Bollards`, quantiteAjoutee);
-                bollardsDisponibles -= quantiteAjoutee;
-            }
-
-            if (conteneurActuel.length > 0) {
-                conteneurs.push(conteneurActuel);
-            }
-
-            return conteneurs;
-        }
-
-        function obtenirClasseCouleur(typeTexte) {
-            if (!typeTexte) return "empty";
-            if (typeTexte.includes("Bollards")) return "type-bollard";
-            if (typeTexte.includes("Cassette EBS")) return "type-cassette-ebs";
-            if (typeTexte.includes("Cassette")) return "type-cassette";
-            if (typeTexte.includes("Accessoire")) return "type-accessoire";
-            if (typeTexte.includes("Right D") || typeTexte.includes("Left D")) return "type-porte";
-            return "";
-        }
-
-        function genererAffichageConteneurs(conteneurs) {
-            if (conteneurs.length === 0) {
-                return `<div class="empty-state">
-                            <strong>Aucun matériel à placer</strong>
-                            <p>Retournez à la page de saisie pour entrer au moins une quantité supérieure à 0.</p>
-                        </div>`;
-            }
-
-            let html = `<div class="summary-banner">
-                            <strong>${conteneurs.length} conteneur${conteneurs.length > 1 ? 's' : ''}</strong>
-                            <span>Grille 9 × 2 (36 empl.)</span>
-                        </div>
-                        <div class="conteneurs-wrapper">`;
-
-            for (let i = 0; i < conteneurs.length; i++) {
-                const conteneur = conteneurs[i];
-                html += `<div class="conteneur">
-                            <div class="conteneur-header">
-                                <h3>Conteneur ${i + 1}</h3>
-                                <span>${conteneur.length} / 36 empl.</span>
-                            </div>
-                            <table class="conteneur-table">`;
-
-                for (let j = 0; j < 9; j++) {
-                    html += "<tr>";
-                    for (let k = 0; k < 2; k++) {
-                        const index1 = j * 4 + k * 2;
-                        const index2 = index1 + 1;
-                        const element1 = conteneur[index1] || { type: "", quantite: 0 };
-                        const element2 = conteneur[index2] || { type: "", quantite: 0 };
-                        const cls1 = obtenirClasseCouleur(element1.type);
-                        const cls2 = obtenirClasseCouleur(element2.type);
-
-                        html += `<td>
-                                    <div class="stacked-elements">
-                                        <div class="slot ${cls1}">${element1.type || "&nbsp;"}</div>
-                                        <div class="slot ${cls2}">${element2.type || "&nbsp;"}</div>
-                                    </div>
-                                 </td>`;
-                    }
-                    html += "</tr>";
-                }
-
-                const totaux = calculerTotaux(conteneur);
-
-                html += `</table>
-                            <div class="conteneur-totaux">
-                                <div class="total-item"><span class="label">Bollards</span><span class="value">${totaux.Bollards}</span></div>
-                                <div class="total-item"><span class="label">Accessoire</span><span class="value">${totaux.Accessoire}</span></div>
-                                <div class="total-item"><span class="label">PD</span><span class="value">${totaux.PD}</span></div>
-                                <div class="total-item"><span class="label">PG</span><span class="value">${totaux.PG}</span></div>
-                                <div class="total-item"><span class="label">Cassettes</span><span class="value">${totaux.Cassettes}</span></div>
-                                <div class="total-item"><span class="label">Cassettes EBS</span><span class="value">${totaux.CassettesEBS}</span></div>
-                            </div>
-                         </div>`;
-            }
-
-            html += "</div>";
-            return html;
-        }
-
-        function calculerTotaux(conteneur) {
-            let totaux = {
-                Bollards: 0,
-                Accessoire: 0,
-                PD: 0,
-                PG: 0,
-                Cassettes: 0,
-                CassettesEBS: 0
+            const libelleLigne = ({ article: id, quantite }) => {
+                const article = Calcul.trouverArticle(id);
+                return accorder(quantite, article.singulier, article.pluriel);
             };
 
-            conteneur.forEach(element => {
-                if (element.type.includes("Bollards")) {
-                    totaux.Bollards += element.quantite;
-                } else if (element.type.includes("Accessoire")) {
-                    totaux.Accessoire += element.quantite;
-                } else if (element.type.includes("Cassette EBS")) {
-                    totaux.CassettesEBS += element.quantite;
-                } else if (element.type.includes("Cassette")) {
-                    totaux.Cassettes += element.quantite;
-                } else if (element.type.includes("Right D") && element.type.includes("Left D")) {
-                    let [rightD, leftD] = element.type.split("+").map(part => parseInt(part, 10) || 0);
-                    totaux.PD += rightD;
-                    totaux.PG += leftD;
-                } else if (element.type.includes("Right D")) {
-                    totaux.PD += element.quantite;
-                } else if (element.type.includes("Left D")) {
-                    totaux.PG += element.quantite;
+            // « 100 PD + 3 bollards »
+            const libellePalette = palette => palette.contenu.map(libelleLigne).join(' +\u00a0');
+
+            // La couleur est celle de l'article principal, toujours accompagnée du texte.
+            function palette(p, texteVide, forme = '') {
+                if (!p) return `<div class="palette vide ${forme}">${texteVide}</div>`;
+                const { couleur, libellePlan } = Calcul.trouverArticle(p.contenu[0].article);
+                return `<div class="palette ${couleur} ${forme}">${libellePlan || libellePalette(p)}</div>`;
+            }
+
+            function emplacement(e, numero) {
+                let contenu;
+                if (!e) {
+                    contenu = palette(null, 'Libre', 'pleine libre');
+                } else if (e.disposition === 'coteACote') {
+                    contenu = `<div class="demi">${palette(e.palettes[0])}${palette(e.palettes[1], 'Libre')}</div>`;
+                } else if (e.disposition === 'seule' || !e.haut) {
+                    // Palette seule : elle remplit tout l'emplacement, sans mention haut ou bas.
+                    contenu = palette(e.disposition === 'seule' ? e.palettes[0] : e.bas, '', 'pleine');
+                } else {
+                    contenu = `<div class="superposees"><span class="lecture">En haut :</span>${palette(e.haut)}<span class="lecture">En bas :</span>${palette(e.bas)}</div>`;
                 }
+                return `<div class="emplacement"><h3>Emplacement ${numero}</h3>${contenu}</div>`;
+            }
+
+            // Numéros de gauche à droite, du fond vers les portes : 1 et 2, 3 et 4... 25 et 26 (53 pieds).
+            // Tous les emplacements sont affichés, même libres.
+            function dessin(conteneur, type) {
+                let cases = '';
+                for (let i = 0; i < type.emplacements; i++) {
+                    cases += emplacement(conteneur.emplacements[i], i + 1);
+                }
+                return `<div class="coque">
+                        <div class="paroi-fond">Fond du conteneur</div>
+                        <div class="plan"><div class="cote">Gauche</div><div class="cote">Droite</div>${cases}</div>
+                        <div class="paroi-portes">Portes du conteneur</div>
+                    </div>`;
+            }
+
+            const lignesTotaux = totaux => CONFIG.articles
+                .filter(a => totaux[a.id])
+                .map(a => ({ article: a.id, quantite: totaux[a.id] }));
+
+            // N'affiche rien tant que les poids ne sont pas dans CONFIG.
+            function poids(conteneur, type) {
+                if (conteneur.poidsKg === null) return '';
+                const kg = `${nombre(Math.round(conteneur.poidsKg))} kg`;
+                if (type.chargeMaxKg === null) return `<p class="poids">Poids : <strong>${kg}</strong></p>`;
+                const max = `${nombre(type.chargeMaxKg)} kg`;
+                return conteneur.poidsKg > type.chargeMaxKg
+                    ? `<p class="poids surcharge">Surcharge : ${kg} pour un maximum de ${max}</p>`
+                    : `<p class="poids">Poids : <strong>${kg}</strong> sur ${max}</p>`;
+            }
+
+            // 22,5 s'écrit « 22 et demi », 0,5 s'écrit « un demi »
+            const enDemis = n => {
+                if (Number.isInteger(n)) return nombre(n);
+                return n < 1 ? 'un demi' : `${nombre(Math.floor(n))} et demi`;
+            };
+            const mot = (n, singulier, pluriel) => n >= 2 ? pluriel : singulier;
+
+            // « 22 emplacements et demi », « 1 emplacement et demi », « un demi-emplacement »
+            const enEmplacements = n => {
+                if (n > 0 && n < 1) return 'un demi-emplacement';
+                const entier = Math.floor(n);
+                return `${nombre(entier)} ${mot(entier, 'emplacement', 'emplacements')}${Number.isInteger(n) ? '' : ' et demi'}`;
+            };
+
+            const occupation = (utilises, libres) =>
+                `${enEmplacements(utilises)} ${mot(utilises, 'utilisé', 'utilisés')}, ${enDemis(libres)} ${mot(libres, 'libre', 'libres')}`;
+
+            // Couleurs et quantités d'un conteneur
+            function listeQuantites(totaux) {
+                const lignes = lignesTotaux(totaux).map(({ article: id, quantite }) => {
+                    const article = Calcul.trouverArticle(id);
+                    return `<li><span class="pastille ${article.couleur}"></span><span class="nom">${article.nom}</span><span class="total">${nombre(quantite)}</span></li>`;
+                }).join('');
+                return `<div class="legende"><h3>Quantités dans ce conteneur</h3><ul>${lignes}</ul></div>`;
+            }
+
+            function blocConteneur(conteneur, index, plan) {
+                const titre = `Conteneur ${index + 1}${plan.conteneurs.length > 1 ? ` sur ${plan.conteneurs.length}` : ''}`;
+                return `<section class="conteneur">
+                        <div class="conteneur-titre">
+                            <h2>${titre}</h2>
+                            <p>${occupation(conteneur.utilises, conteneur.libres)}</p>
+                        </div>
+                        ${dessin(conteneur, plan.type)}
+                        ${listeQuantites(conteneur.totaux)}
+                        ${poids(conteneur, plan.type)}
+                    </section>`;
+            }
+
+            function resume(plan) {
+                const date = new Date().toLocaleString('fr-CA', { dateStyle: 'long', timeStyle: 'short' });
+                return `<section class="resume">
+                        <h2>${accorder(plan.conteneurs.length, 'conteneur', 'conteneurs')} de ${plan.type.nom}</h2>
+                        <div class="jauge"><span style="width:${100 * plan.utilises / (plan.utilises + plan.libres)}%"></span></div>
+                        <p class="resume-chiffres">
+                            <span><strong>${enEmplacements(plan.utilises)}</strong> ${mot(plan.utilises, 'utilisé', 'utilisés')}</span>
+                            <span><strong>${enEmplacements(plan.libres)}</strong> ${mot(plan.libres, 'libre', 'libres')}</span>
+                        </p>
+                        <p class="date-impression">Plan calculé le ${date}</p>
+                    </section>`;
+            }
+
+            return {
+                plan: plan => resume(plan) + plan.conteneurs.map((c, i) => blocConteneur(c, i, plan)).join(''),
+
+                // Le dessin est à l'échelle : sa largeur suit la longueur réelle du conteneur.
+                typeConteneur: c => {
+                    const plusLong = Math.max(...CONFIG.conteneurs.map(x => x.longueurCm));
+                    const largeur = Math.round(100 * c.longueurCm / plusLong);
+                    return `<label class="type"><input type="radio" name="conteneur" value="${c.code}">
+                            <span class="type-carte"><span class="type-dessin" style="width:${largeur}%"></span>${c.nom}</span></label>`;
+                },
+
+                detailType: c => `${c.emplacements} emplacements au sol, ${c.emplacements * CONFIG.palettes.standard.parEmplacement} palettes standard, ${nombre(c.longueurCm)} cm de long`,
+
+                // Deux tableaux : les conteneurs (celui choisi est mis en évidence), puis les transports.
+                fiche: codeChoisi => {
+                    const cm = v => v === null ? '—' : `${nombre(v)}`;
+                    const classe = c => c.code === codeChoisi ? ' class="choisi"' : '';
+                    const lignesConteneur = [
+                        ['Longueur', 'longueurCm'], ['Largeur', 'largeurCm'], ['Hauteur intérieure', 'hauteurInterieureCm'],
+                        ['Largeur de la porte', 'largeurPorteCm'], ['Hauteur de la porte', 'hauteurPorteCm']
+                    ].map(([titre, cle]) => `<tr><th scope="row">${titre}</th>${CONFIG.conteneurs.map(c => `<td${classe(c)}>${cm(c[cle])}</td>`).join('')}</tr>`).join('');
+                    const choisi = CONFIG.conteneurs.find(c => c.code === codeChoisi);
+                    return `<h3>Conteneurs (cm)</h3>
+                        <table>
+                            <thead><tr><td></td>${CONFIG.conteneurs.map(c => `<th scope="col"${classe(c)}><small>${c.modele}</small>${c.nom}</th>`).join('')}</tr></thead>
+                            <tbody>${lignesConteneur}</tbody>
+                        </table>
+                        <p class="fiche-note">En bleu : le conteneur choisi, ${choisi.nom}. « — » : donnée non fournie.</p>
+                        <h3>Transport</h3>
+                        <table>
+                            <thead><tr><td></td>${CONFIG.transports.map(t => `<th scope="col">${t.nom}</th>`).join('')}</tr></thead>
+                            <tbody>
+                                <tr><th scope="row">Hauteur max. (cm)</th>${CONFIG.transports.map(t => `<td>${nombre(t.hauteurMaxCm)}</td>`).join('')}</tr>
+                                <tr><th scope="row">Poids max. (kg)</th>${CONFIG.transports.map(t => `<td>${nombre(t.poidsMaxKg)}</td>`).join('')}</tr>
+                            </tbody>
+                        </table>
+                        <dl>${CONFIG.transports.map(t => `<dt>${t.nom}</dt><dd>${t.remarque}</dd>`).join('')}</dl>`;
+                },
+
+                caseArticle: a => `<label><input type="checkbox" value="${a.id}"> ${a.nom}</label>`,
+
+                champ: a => {
+                    const { parEmplacement, disposition } = CONFIG.palettes[a.palette];
+                    const aide = a.aide || (disposition === 'coteACote'
+                        ? `${a.maxParPalette} par demi-palette, ${a.maxParPalette * parEmplacement} par emplacement`
+                        : `${a.maxParPalette} par palette`);
+                    return `<div class="champ" data-article="${a.id}">
+                            <div class="champ-ligne">
+                                <span class="champ-couleur ${a.couleur}"></span>
+                                <label for="${a.id}">${a.nom}<span class="aide">${aide}</span></label>
+                                <input type="text" id="${a.id}" inputmode="numeric" autocomplete="off" placeholder="0" aria-describedby="erreur-${a.id}">
+                            </div>
+                            <p class="erreur" id="erreur-${a.id}" hidden></p>
+                        </div>`;
+                }
+            };
+        })();
+    </script>
+
+    <!-- ================================================================
+         5. APPLICATION : relie les boutons, le calcul, l'affichage et la
+            sauvegarde.
+         ================================================================ -->
+    <script id="application">
+        (() => {
+            const $ = id => document.getElementById(id);
+            const ids = CONFIG.articles.map(a => a.id);
+
+            const caseArticle = id => $('listeArticles').querySelector(`input[value="${id}"]`);
+            const estCoche = id => caseArticle(id).checked;
+            const codeConteneur = () => document.querySelector('input[name="conteneur"]:checked').value;
+
+            /* ----- Construction du formulaire à partir de CONFIG ----- */
+            $('listeTypes').innerHTML = CONFIG.conteneurs.map(Affichage.typeConteneur).join('');
+            $('listeArticles').innerHTML = CONFIG.articles.map(Affichage.caseArticle).join('');
+            $('listeChamps').innerHTML = CONFIG.articles.map(Affichage.champ).join('');
+
+            /* ----- Restauration des dernières valeurs ----- */
+            const quantitesEnregistrees = Sauvegarde.lireQuantites();
+            const articlesEnregistres = Sauvegarde.lireArticles();
+            for (const id of ids) {
+                $(id).value = quantitesEnregistrees[id] ?? '';
+                caseArticle(id).checked = !articlesEnregistres || articlesEnregistres.includes(id);
+            }
+            document.querySelector(`input[name="conteneur"][value="${Sauvegarde.lireConteneur()}"]`).checked = true;
+
+            function actualiserType() {
+                $('detailType').textContent = Affichage.detailType(CONFIG.conteneurs.find(c => c.code === codeConteneur()));
+            }
+
+            function actualiserChamps() {
+                for (const id of ids) $(id).closest('.champ').hidden = !estCoche(id);
+                const nombreCoches = ids.filter(estCoche).length;
+                $('blocQuantites').hidden = nombreCoches === 0;
+                $('compteArticles').textContent = `${nombreCoches} sur ${ids.length}`;
+                if (nombreCoches === 0) $('blocArticles').open = true;
+            }
+
+            actualiserType();
+            actualiserChamps();
+
+            /* ----- Messages ----- */
+            function afficherMessage(texte) {
+                $('messageSaisie').textContent = texte;
+                $('messageSaisie').hidden = !texte;
+                if (texte) window.scrollTo(0, 0);
+            }
+
+            function afficherErreur(id, erreur) {
+                $(id).setAttribute('aria-invalid', erreur ? 'true' : 'false');
+                $('erreur-' + id).textContent = erreur || '';
+                $('erreur-' + id).hidden = !erreur;
+            }
+
+            function effacerErreurs() {
+                afficherMessage('');
+                ids.forEach(id => afficherErreur(id, null));
+            }
+
+            /* ----- Pages ----- */
+            function afficherPage(plan) {
+                $('pageSaisie').hidden = plan;
+                $('pagePlan').hidden = !plan;
+                $('titrePage').textContent = plan ? 'Plan de chargement' : 'Quantités à charger';
+                $('etape').textContent = plan ? 'Étape 2 sur 2' : 'Étape 1 sur 2';
+                window.scrollTo(0, 0);
+                $('titrePage').focus({ preventScroll: true });
+            }
+
+            /* ----- Actions ----- */
+            function enregistrerQuantites() {
+                Sauvegarde.ecrireQuantites(Object.fromEntries(ids.map(id => [id, $(id).value])));
+            }
+
+            function calculer() {
+                effacerErreurs();
+                enregistrerQuantites();
+
+                const choisis = ids.filter(estCoche);
+                if (choisis.length === 0) return afficherMessage('Cochez au moins un article à calculer.');
+
+                const quantites = {};
+                const invalides = [];
+                for (const id of choisis) {
+                    const { valeur, erreur } = Calcul.lireQuantite($(id).value);
+                    quantites[id] = valeur;
+                    if (erreur) {
+                        afficherErreur(id, erreur);
+                        invalides.push(id);
+                    }
+                }
+                if (invalides.length > 0) {
+                    afficherMessage(invalides.length > 1
+                        ? `${invalides.length} quantités sont à corriger, en rouge plus bas.`
+                        : 'Une quantité est à corriger, en rouge plus bas.');
+                    $(invalides[0]).focus({ preventScroll: true });
+                    $(invalides[0]).scrollIntoView({ block: 'center' });
+                    return;
+                }
+                if (choisis.every(id => quantites[id] === 0)) {
+                    return afficherMessage('Entrez au moins une quantité supérieure à 0.');
+                }
+
+                const plan = Calcul.calculerPlan(quantites, codeConteneur());
+                if (plan.conteneurs.length > CONFIG.limites.conteneursMax) {
+                    return afficherMessage(`Ces quantités demandent ${plan.conteneurs.length} conteneurs, plus que le maximum de ${CONFIG.limites.conteneursMax}. Vérifiez les quantités saisies.`);
+                }
+                $('resultat').innerHTML = Affichage.plan(plan);
+                afficherPage(true);
+                // Le bouton « Retour » du téléphone ramène à la saisie au lieu de fermer l'application.
+                try { history.pushState({ plan: true }, ''); } catch (e) { /* sans historique */ }
+            }
+
+            function vider() {
+                ids.forEach(id => { $(id).value = ''; });
+                $('resultat').innerHTML = '';
+                Sauvegarde.effacerQuantites();
+                effacerErreurs();
+            }
+
+            /* ----- Boutons et champs ----- */
+            $('formulaire').addEventListener('submit', evenement => {
+                evenement.preventDefault();
+                calculer();
             });
 
-            return totaux;
-        }
-
-        function viderChamps() {
-            CHAMPS_IDS.forEach(id => {
-                document.getElementById(id).value = '';
+            $('listeTypes').addEventListener('change', () => {
+                Sauvegarde.ecrireConteneur(codeConteneur());
+                actualiserType();
             });
-            document.getElementById('resultat').innerHTML = '';
-            try {
-                localStorage.removeItem(STORAGE_KEY);
-            } catch (e) {}
-        }
+
+            $('listeArticles').addEventListener('change', () => {
+                Sauvegarde.ecrireArticles(ids.filter(estCoche));
+                actualiserChamps();
+                effacerErreurs();
+            });
+
+            $('listeChamps').addEventListener('input', evenement => {
+                afficherErreur(evenement.target.id, null);
+                enregistrerQuantites();
+            });
+
+            $('btnFiche').addEventListener('click', () => {
+                $('ficheTableaux').innerHTML = Affichage.fiche(codeConteneur());
+                if ($('fiche').showModal) $('fiche').showModal();
+                else $('fiche').setAttribute('open', ''); // anciens téléphones
+                $('ficheTitre').focus();
+                document.querySelector('.fiche-contenu').scrollTop = 0;
+            });
+            const fermerFiche = () => $('fiche').close ? $('fiche').close() : $('fiche').removeAttribute('open');
+            $('btnFermerFiche').addEventListener('click', fermerFiche);
+            $('fiche').addEventListener('click', evenement => {
+                if (evenement.target === $('fiche')) fermerFiche(); // toucher à côté de la fiche
+            });
+
+            $('btnVider').addEventListener('click', () => {
+                const fenetre = $('confirmation');
+                if (fenetre.showModal) fenetre.showModal();
+                else if (window.confirm('Vider toutes les quantités ?')) vider(); // anciens téléphones
+            });
+            $('btnAnnulerVider').addEventListener('click', () => $('confirmation').close());
+            $('btnConfirmerVider').addEventListener('click', () => {
+                vider();
+                $('confirmation').close();
+            });
+
+            $('btnModifier').addEventListener('click', () => {
+                if (history.state && history.state.plan) history.back(); // déclenche popstate
+                else afficherPage(false);
+            });
+            window.addEventListener('popstate', evenement => {
+                const plan = Boolean(evenement.state && evenement.state.plan) && $('resultat').innerHTML !== '';
+                afficherPage(plan);
+            });
+            $('btnImprimer').addEventListener('click', () => window.print());
+
+            /* ----- Installation sur l'écran d'accueil (Android) ----- */
+            const manifeste = {
+                name: 'Calculateur de conteneurs',
+                short_name: 'Conteneurs',
+                lang: 'fr',
+                start_url: location.href.split('#')[0],
+                display: 'standalone',
+                background_color: '#edf1f5',
+                theme_color: '#0f172a',
+                icons: [{ src: document.querySelector('link[rel="icon"]').href, sizes: 'any', type: 'image/svg+xml' }]
+            };
+            const lien = document.createElement('link');
+            lien.rel = 'manifest';
+            lien.href = URL.createObjectURL(new Blob([JSON.stringify(manifeste)], { type: 'application/manifest+json' }));
+            document.head.appendChild(lien);
+        })();
     </script>
 </body>
 </html>
